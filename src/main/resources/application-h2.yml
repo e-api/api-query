@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: replicate-query-data
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+minio:
+  url: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin123
+  bucket-name: my-bucket
+  use-ssl: false
+
+app:
+  port: 8080
+  env: development
+  jwt-secret: default-secret
+
+server:
+  port: 8080
+  servlet:
+    context-path: /

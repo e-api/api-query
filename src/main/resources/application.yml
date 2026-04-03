@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: replicate-query-data
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:15432/minio_app}
+    username: ${DB_USER:appuser}
+    password: ${DB_PASSWORD:apppassword}
+    driverClassName: org.postgresql.Driver
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+minio:
+  url: ${MINIO_ENDPOINT:http://localhost:29000}
+  access-key: ${MINIO_ACCESS_KEY:minio}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: ${MINIO_BUCKET:my-bucket}
+  use-ssl: ${MINIO_USE_SSL:false}
+
+app:
+  port: 8080
+  env: development
+  jwt-secret: default-secret
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
