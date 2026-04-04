@@ -49,7 +49,8 @@
     <hr>
 
     <script>
-        const API_BASE = 'http://localhost:8080/api/v1';
+        // Use relative URL - automatically uses the same host that served this HTML
+        const API_BASE = '/api/v1';
 
         function showResult(elementId, data) {
             document.getElementById(elementId).textContent = JSON.stringify(data, null, 2);
@@ -57,7 +58,7 @@
 
         async function checkHealth() {
             try {
-                const response = await fetch('http://localhost:8080/api/v1/health');
+                const response = await fetch('/api/v1/health');
                 const data = await response.json();
                 showResult('health-result', data);
             } catch (error) {

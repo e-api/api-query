@@ -1,6 +1,8 @@
 package com.minio.app.config;
 
 import io.minio.MinioClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -8,6 +10,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @ConfigurationProperties(prefix = "minio")
 public class MinioConfig {
+    private static final Logger logger = LoggerFactory.getLogger(MinioConfig.class);
+    
     private String url;
     private String accessKey;
     private String secretKey;
@@ -66,10 +70,11 @@ public class MinioConfig {
             endpoint = endpoint.replaceAll("/$", "").trim();
         }
         
-        System.out.println("[INFO] MinIO Configuration:");
-        System.out.println("   Endpoint: " + endpoint);
-        System.out.println("   Bucket: " + bucketName);
-        System.out.println("   Access Key: " + (accessKey != null && accessKey.length() > 0 ? "***" + accessKey.substring(Math.max(0, accessKey.length() - 4)) : "none"));
+        logger.info("MinIO Configuration:");
+        logger.info("   Endpoint: {}", endpoint);
+        logger.info("   Bucket: {}", bucketName);
+        logger.info("   Access Key: {}", (accessKey != null && accessKey.length() > 0 ? "***" + accessKey.substring(Math.max(0, accessKey.length() - 4)) : "none"));
+        logger.info("   SSL Enabled: {}", useSsl);
         
         return MinioClient.builder()
                 .endpoint(endpoint)

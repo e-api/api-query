@@ -4,6 +4,8 @@ import com.minio.app.dto.*;
 import com.minio.app.model.FileRecord;
 import com.minio.app.repository.FileRepository;
 import io.minio.messages.Part;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,6 +15,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class FileService {
+    private static final Logger logger = LoggerFactory.getLogger(FileService.class);
     private final FileRepository fileRepository;
     private final MinioService minioService;
 

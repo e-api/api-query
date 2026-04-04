@@ -3,6 +3,8 @@ package com.minio.app.service;
 import io.minio.*;
 import io.minio.http.Method;
 import io.minio.messages.Part;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -10,6 +12,8 @@ import java.util.List;
 
 @Service
 public class MinioService {
+    private static final Logger logger = LoggerFactory.getLogger(MinioService.class);
+    
     private final MinioClient minioClient;
     private final com.minio.app.config.MinioConfig minioConfig;
 
@@ -19,13 +23,19 @@ public class MinioService {
     }
 
     public void ensureBucketExists() throws Exception {
+        logger.debug("Checking if bucket exists: {}", minioConfig.getBucketName());
         try {
             if (!minioClient.bucketExists(
                     BucketExistsArgs.builder().bucket(minioConfig.getBucketName()).build())) {
+                logger.info("Bucket does not exist, attempting to create: {}", minioConfig.getBucketName());
                 minioClient.makeBucket(
                         MakeBucketArgs.builder().bucket(minioConfig.getBucketName()).build());
+                logger.info("Bucket created successfully: {}", minioConfig.getBucketName());
+            } else {
+                logger.debug("Bucket already exists: {}", minioConfig.getBucketName());
             }
         } catch (Exception e) {
+            logger.error("Failed to ensure bucket exists: {}", e.getMessage());
             throw e;
         }
     }
